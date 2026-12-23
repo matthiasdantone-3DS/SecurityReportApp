@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecurityReportApp — Analisi di sicurezza del tuo sito web</title>
+<meta name="description" content="Servizio che analizza in modo passivo la sicurezza di un sito web: HTTPS, header, cookie, form, file esposti, versioni. Report e punteggio finale.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🛡️</span>
+    <strong>SecurityReportApp</strong>
+  </div>
+  <nav class="topnav" id="topnav">
+    <button data-view="scan" class="navbtn active" type="button">Scansione</button>
+    <button data-view="account" class="navbtn" type="button">Account</button>
+    <button data-view="history" class="navbtn" type="button">Cronologia</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="view-scan" class="view active">
+    <h1>Analisi di sicurezza del tuo sito</h1>
+    <p class="lead">Inserisci l'indirizzo del sito da analizzare. Il servizio esegue solo controlli passivi su header HTTP, cookie, form, file pubblici e versioni esposte. Nessun attacco viene effettuato.</p>
+
+    <form id="scanForm" class="card">
+      <label for="targetUrl">Indirizzo del sito (URL)</label>
+      <div class="row">
+        <input id="targetUrl" type="url" placeholder="https://esempio.it" required autocomplete="url">
+        <button type="submit" id="scanBtn">Analizza</button>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="optDeep" checked> Controlli approfonditi (file esposti)</label>
+        <label><input type="checkbox" id="optSave" checked> Salva nella cronologia</label>
+      </div>
+    </form>
+
+    <div id="status" class="status" hidden></div>
+    <div id="progress" class="progress" hidden>
+      <div class="bar"><span id="barFill"></span></div>
+      <p id="progressText"></p>
+    </div>
+
+    <section id="result" class="result" hidden>
+      <div class="scorecard card">
+        <div class="score">
+          <span id="scoreValue">0</span><span class="scoremax">/100</span>
+        </div>
+        <div>
+          <p id="scoreLabel" class="scorelabel"></p>
+          <p id="scoreSummary" class="summary"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="printBtn" type="button">Stampa / Salva PDF</button>
+        <button id="downloadBtn" type="button">Scarica report (HTML)</button>
+        <button id="newScanBtn" type="button">Nuova scansione</button>
+      </div>
+
+      <div id="findings" class="findings"></div>
+    </section>
+  </section>
+
+  <section id="view-account" class="view" hidden>
+    <h1>Account</h1>
+    <p class="lead">Account opzionale per salvare la cronologia delle scansioni su questo dispositivo. Le password sono salvate solo come hash (bcrypt) nel browser; nessun segreto è nel codice.</p>
+
+    <div id="authBox" class="card">
+      <div id="loggedOut">
+        <h2>Accedi o registrati</h2>
+        <form id="loginForm">
+          <label>Nome utente<input id="loginUser" required autocomplete="username"></label>
+          <label>Password<input id="loginPass" type="password" required autocomplete="current-password"></label>
+          <div class="row">
+            <button type="submit">Accedi</button>
+            <button type="button" id="registerBtn">Registrati</button>
+          </div>
+        </form>
+        <p id="authMsg" class="msg"></p>
+      </div>
+      <div id="loggedIn" hidden>
+        <p>Accesso effettuato come <strong id="currentUser"></strong>.</p>
+        <button id="logoutBtn" type="button">Esci</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-history" class="view" hidden>
+    <h1>Cronologia scansioni</h1>
+    <p class="lead">Scansioni salvate su questo dispositivo.</p>
+    <div id="historyList" class="history"></div>
+    <button id="clearHistoryBtn" type="button" class="danger">Svuota cronologia</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>SecurityReportApp — analisi passiva. Solo per siti di cui hai il permesso. Realizzato per Matthias Dantone, Istituto Tecnico Buonarroti di Trento.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
